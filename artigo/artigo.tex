@@ -597,7 +597,7 @@ Os testes foram feitos só no protótipo, em execução local, com usuários e d
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{figuras/zap/zap-replacer-admin.png}
-    \caption{Configuração do ZAP no reteste autenticado. À esquerda, as rotas da API importadas do OpenAPI. À direita, a regra ``Token Admin'' do substituidor, que injeta o \textit{token} do administrador no cabeçalho \texttt{Authorization}. Fonte: o autor.}
+    \caption{Configuração do ZAP no reteste autenticado. À esquerda, as rotas da API importadas do OpenAPI. À direita, a regra ``Token Admin'' do substituidor, que injeta o \textit{token} do administrador no cabeçalho \texttt{Authorization}. Fonte: os autores.}
     \label{fig:zap-replacer}
 \end{figure}
 
@@ -631,28 +631,28 @@ A varredura passiva produziu 11 alertas, nenhum de risco alto (Fig.~\ref{fig:zap
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{figuras/zap/zap-alertas-passivo.png}
-    \caption{Varredura passiva do ZAP no protótipo, sessão do analista: 11 alertas, com 0 Alto, 3 Médios, 3 Baixos e 5 Informativos. Fonte: o autor.}
+    \caption{Varredura passiva do ZAP no protótipo, sessão do analista: 11 alertas, com 0 Alto, 3 Médios, 3 Baixos e 5 Informativos. Fonte: os autores.}
     \label{fig:zap-alertas}
 \end{figure}
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{figuras/zap/zap-rotas-escrita.png}
-    \caption{Histórico do reteste autenticado com \texttt{DELETE}, \texttt{GET}, \texttt{PATCH} e \texttt{POST} enviados às rotas de lançamentos e de cadastro. As respostas \texttt{401} mostram o \textit{token} expirado durante a varredura. Fonte: o autor.}
+    \caption{Histórico do reteste autenticado com \texttt{DELETE}, \texttt{GET}, \texttt{PATCH} e \texttt{POST} enviados às rotas de lançamentos e de cadastro. As respostas \texttt{401} mostram o \textit{token} expirado durante a varredura. Fonte: os autores.}
     \label{fig:zap-escrita}
 \end{figure}
 
 \begin{figure*}[!t]
     \centering
     \includegraphics[width=0.9\textwidth]{figuras/zap/zap-detalhe-nosniff.png}
-    \caption{Detalhe do alerta \texttt{X-Content-Type-Options Header Missing} (A02) na rota \texttt{/v1/auth/refresh}, com risco Baixo, confiança Média e CWE-693. No painel superior, a resposta traz o \texttt{access\_token} no \textit{cookie} \texttt{HttpOnly} e também no corpo JSON (V02). Fonte: o autor.}
+    \caption{Detalhe do alerta \texttt{X-Content-Type-Options Header Missing} (A02) na rota \texttt{/v1/auth/refresh}, com risco Baixo, confiança Média e CWE-693. No painel superior, a resposta traz o \texttt{access\_token} no \textit{cookie} \texttt{HttpOnly} e também no corpo JSON (V02). Fonte: os autores.}
     \label{fig:zap-nosniff}
 \end{figure*}
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\columnwidth]{figuras/zap/dependency-check.png}
-    \caption{Resumo do relatório do OWASP Dependency-Check 13.0.0 para as dependências do \textit{backend}: 191 dependências únicas, 9 vulneráveis, com a PyJWT 2.15.1 na primeira linha. Fonte: o autor.}
+    \caption{Resumo do relatório do OWASP Dependency-Check 13.0.0 para as dependências do \textit{backend}: 191 dependências únicas, 9 vulneráveis, com a PyJWT 2.15.1 na primeira linha. Fonte: os autores.}
     \label{fig:depcheck}
 \end{figure}
 
@@ -689,10 +689,10 @@ O quadro também mostra o que os testes não alcançaram. Nenhum resultado do ZA
 \section{Discussão}
 \label{sec:discussao}
 
-\subsection{Insights Obtidos}
+\subsection{Constatações}
 \label{subsec:licoes}
 
-O insight principal é que a modelagem de ameaças encontrou as falhas mais graves do sistema, que uma varredura automática não encontraria. Os dois Críticos ligados ao valor, R01 e R18, vieram das ameaças T01 e T24 e se confirmaram como ataques reais no protótipo, sem depender de entrada malformada ou cabeçalho ausente. Só foram identificados porque o STRIDE e os casos de abuso perguntaram quem pode fazer o quê e em que estado do fluxo.
+A constatação principal é que a modelagem de ameaças encontrou as falhas mais graves do sistema, que uma varredura automática não encontraria. Os dois Críticos ligados ao valor, R01 e R18, vieram das ameaças T01 e T24 e se confirmaram como ataques reais no protótipo, sem depender de entrada malformada ou cabeçalho ausente. Só foram identificados porque o STRIDE e os casos de abuso perguntaram quem pode fazer o quê e em que estado do fluxo.
 
 O segundo é que a arquitetura indicou não só o controle, mas o lugar dele. Por estar na máquina de estados do domínio, D01 valeu para a rota individual, para a rota de lote usada pela tela e para a chamada direta à API. O ataque V-04 repetido no ZAP passou justamente pela rota de lote e foi recusado, sem que ela tivesse tratamento próprio.
 
